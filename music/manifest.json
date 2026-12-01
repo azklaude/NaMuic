@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "tracks": [
+     {
+      "id": "the-1975-about-you",
+      "title": "About You",
+      "artist": "The 1975",
+      "src": "music/the-1975-about-you.mp3",
+      "artwork": "music/the-1975-about-you.jpg"
+    },
+    {
+      "id": "wave-to-earth-love",
+      "title": "love.",
+      "artist": "wave to earth",
+      "src": "music/wave-to-earth-love.mp3",
+      "artwork": "music/wave-to-earth-love.jpg"
+    },
+    {
+      "id": "dewa-19-aku-milikmu",
+      "title": "Aku Milikmu",
+      "artist": "Dewa 19",
+      "src": "music/dewa-19-aku-milikmu.mp3",
+      "artwork": "music/dewa-19-aku-milikmu.jpeg"
+    },
+    {
+      "id": "barasuara-terbuang-dalam-waktu",
+      "title": "Terbuang Dalam Waktu",
+      "artist": "Barasuara",
+      "src": "music/barasuara-terbuang-dalam-waktu.mp3",
+      "artwork": "music/barasuara-terbuang-dalam-waktu.jpeg"
+    },
+    {
+      "id": "chrisye-untukku",
+      "title": "Untukku",
+      "artist": "Chrisye",
+      "src": "music/chrisye-untukku.mp3",
+      "artwork": "music/chrisye-untukku.jpeg"
+    },
+    {
+      "id": "daniel-caesar-hold-me-down",
+      "title": "Hold Me Down",
+      "artist": "Daniel Caesar",
+      "src": "music/daniel-caesar-hold-me-down.mp3",
+      "artwork": "music/daniel-caesar-hold-me-down.jpeg"
+    },
+    {
+      "id": "dendi-nata-abadi-indo-version",
+      "title": "Abadi (Indo Version)",
+      "artist": "Dendi Nata",
+      "src": "music/dendi-nata-abadi-indo-version.mp3",
+      "artwork": "music/dendi-nata-abadi-indo-version.jpeg"
+    },
+    {
+      "id": "illit-not-cute-anymore",
+      "title": "NOT CUTE ANYMORE",
+      "artist": "ILLIT (아일릿)",
+      "src": "music/illit-not-cute-anymore.mp3",
+      "artwork": "music/illit-not-cute-anymore.jpeg"
+    },
+    {
+      "id": "magnolia-celebration-magnolia",
+      "title": "Magnolia",
+      "artist": "Magnolia Celebration",
+      "src": "music/magnolia-celebration-magnolia.mp3",
+      "artwork": "music/magnolia-celebration-magnolia.jpeg"
+    },
+    {
+      "id": "cup-of-joe-multo",
+      "title": "Multo",
+      "artist": "Cup of Joe",
+      "src": "music/cup-of-joe-multo.mp3",
+      "artwork": "music/cup-of-joe-multo.jpeg"
+    },
+    {
+      "id": "nadhif-basalamah-penjaga-hati",
+      "title": "penjaga hati",
+      "artist": "nadhif basalamah",
+      "src": "music/nadhif-basalamah-penjaga-hati.mp3",
+      "artwork": "music/nadhif-basalamah-penjaga-hati.jpeg"
+    },
+    {
+      "id": "noah-separuh-aku",
+      "title": "Separuh Aku",
+      "artist": "NOAH",
+      "src": "music/noah-separuh-aku.mp3",
+      "artwork": "music/noah-separuh-aku.jpeg"
+    },
+    {
+      "id": "payung-teduh-akad",
+      "title": "Akad",
+      "artist": "Payung Teduh",
+      "src": "music/payung-teduh-akad.mp3",
+      "artwork": "music/payung-teduh-akad.jpeg"
+    },
+    {
+      "id": "rumahsakit-panasea",
+      "title": "Panasea",
+      "artist": "rumahsakit",
+      "src": "music/rumahsakit-panasea.mp3",
+      "artwork": "music/rumahsakit-panasea.jpeg"
+    },
+    {
+      "id": "sal-priadi-foto-kita-blur",
+      "title": "Foto kita blur",
+      "artist": "Sal Priadi",
+      "src": "music/sal-priadi-foto-kita-blur.mp3",
+      "artwork": "music/sal-priadi-foto-kita-blur.jpeg"
+    },
+    {
+      "id": "ten2five-hanya-untukmu",
+      "title": "Hanya Untukmu",
+      "artist": "Ten2Five",
+      "src": "music/ten2five-hanya-untukmu.mp3",
+      "artwork": "music/ten2five-hanya-untukmu.jpeg"
+    },
+    {
+      "id": "tulus-jatuh-suka",
+      "title": "Jatuh Suka",
+      "artist": "TULUS",
+      "src": "music/tulus-jatuh-suka.mp3",
+      "artwork": "music/tulus-jatuh-suka.jpeg"
+    },
+    {
+      "id": "payung-teduh-untuk-perempuan-yang-sedang-di-pelukan",
+      "title": "Untuk Perempuan Yang Sedang Di Pelukan",
+      "artist": "Payung Teduh",
+      "src": "music/payung-teduh-untuk-perempuan-yang-sedang-di-pelukan.mp3",
+      "artwork": "music/payung-teduh-untuk-perempuan-yang-sedang-di-pelukan.jpeg"
+    },
+    {
+      "id": "wave-to-earth-seasons",
+      "title": "seasons",
+      "artist": "wave to earth",
+      "src": "music/wave-to-earth-seasons.mp3",
+      "artwork": "music/wave-to-earth-seasons.jpeg"
+    },
+    {
+      "id": "aziz-hedra-somebodys-pleasure",
+      "title": "Somebody's Pleasure",
+      "artist": "Aziz Hedra",
+      "src": "music/aziz-hedra-somebodys-pleasure.mp3",
+      "artwork": "music/aziz-hedra-somebodys-pleasure.jpeg"
+    },
+    {
+      "id": "marcell-firasat",
+      "title": "Firasat",
+      "artist": "Marcell",
+      "src": "music/marcell-firasat.mp3",
+      "artwork": "music/marcell-firasat.jpeg"
+    },
+    {
+      "id": "twice-what-is-love",
+      "title": "What is Love?",
+      "artist": "TWICE",
+      "src": "music/twice-what-is-love.mp3",
+      "artwork": "music/twice-what-is-love.jpeg"
+    },
+    {
+      "id": "what-if-i-call-merry-christmas-i-miss-you",
+      "title": "What If I Call (Merry Christmas, i miss you)",
+      "artist": "Unknown artist",
+      "src": "music/what-if-i-call-merry-christmas-i-miss-you.mp3",
+      "artwork": "music/what-if-i-call-merry-christmas-i-miss-you.jpeg"
+    }
+  ]
+}
