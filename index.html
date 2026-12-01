@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Content Security Policy. Everything PETAL loads comes from this site, so nothing else is allowed:
+    no other origins, no inline styles, no eval. The one inline script (welcome screen and theme, below)
+    is allowed by its hash; after editing it run  python3 tests/check_release.py --fix
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aByQpR2kQtM3TnPSL1upQRZCOx1+mUBwowSNnSsyokM='; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NaMuic — Personal music player</title>
+  <meta name="description" content="NaMuic is a personal music player that works offline.">
+  <meta name="application-name" content="NaMuic">
+  <!--
+    Decide before first paint (so nothing flashes):
+      - whether the welcome screen plays this session (key must match SEEN_KEY in js/features/entrance.js)
+      - which theme to use (key must match PREFS_KEY in js/features/settings.js)
+  -->
+  <script>
+    try { if (!sessionStorage.getItem('petal:entrance-seen')) document.documentElement.classList.add('is-entering'); } catch (error) { /* storage blocked: skip the welcome */ }
+    try {
+      // Light is the default; dark only when chosen, or when the person chose "System" and the device is dark.
+      var theme = (JSON.parse(localStorage.getItem('petal:prefs')) || {}).theme;
+      var dark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    } catch (error) { document.documentElement.setAttribute('data-theme', 'light'); }
+  </script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#fbf5ec">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="NaMuic">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/player.css">
+</head>
+<body>
+  <div class="entrance" id="entrance" aria-hidden="true">
+    <div class="entrance__inner">
+      <span class="entrance__mark" data-petal-mark></span>
+      <p class="entrance__word">NaMuic</p>
+      <p class="entrance__tag">Your music, even offline</p>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app" id="app-shell">
+    <nav class="nav" aria-label="Primary">
+      <p class="nav__brand">
+        <span class="nav__mark" data-petal-mark></span>
+        <span class="nav__wordmark">NaMuic</span>
+      </p>
+      <ul class="nav__list" role="list">
+        <li><a class="nav-item" href="#/" data-route="home"><span class="nav-item__icon" data-icon="home"></span><span class="nav-item__label">Home</span></a></li>
+        <li><a class="nav-item" href="#/library" data-route="library"><span class="nav-item__icon" data-icon="library"></span><span class="nav-item__label">Library</span></a></li>
+        <li><a class="nav-item" href="#/playlists" data-route="playlists"><span class="nav-item__icon" data-icon="playlist"></span><span class="nav-item__label">Playlists</span></a></li>
+        <li><a class="nav-item" href="#/settings" data-route="settings"><span class="nav-item__icon" data-icon="settings"></span><span class="nav-item__label">Settings</span></a></li>
+      </ul>
+    </nav>
+
+    <main id="main" class="main" tabindex="-1">
+      <section id="offline-status" class="offline-banner" aria-label="Offline music" hidden></section>
+      <div id="view" class="view">
+        <p>Your personal music player is being set up.</p>
+        <noscript>
+          <p>NaMuic needs JavaScript to play music. Turn on JavaScript in your browser to continue.</p>
+        </noscript>
+      </div>
+    </main>
+
+    <aside id="mini-player" class="mini-player" aria-label="Mini player">
+      <div class="mini">
+        <button class="mini__open" type="button" data-action="open-now-playing" aria-label="Open player" disabled>
+          <div class="artwork artwork--sm artwork--fallback" data-player-art data-petal-mark></div>
+          <span class="mini__text">
+            <span class="mini__title" data-player-title>Nothing playing</span>
+            <span class="mini__artist" data-player-artist>Choose a song to begin</span>
+          </span>
+        </button>
+        <div class="mini__controls">
+          <button class="btn btn--icon btn--quiet" type="button" data-action="prev" aria-label="Previous song" disabled><span data-icon="prev"></span></button>
+          <button class="btn btn--icon btn--primary" type="button" data-action="play-pause" aria-label="Play" disabled><span data-icon="play"></span></button>
+          <button class="btn btn--icon btn--quiet" type="button" data-action="next" aria-label="Next song" disabled><span data-icon="next"></span></button>
+        </div>
+        <div class="mini__progress" aria-hidden="true"><div class="mini__progress-fill" data-player-progress></div></div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
