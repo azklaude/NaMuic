@@ -1,0 +1,207 @@
+/*
+ * PETAL — design tokens
+ *
+ * Two layers:
+ *   1. --palette-*  raw colors. Each hex value is defined here once.
+ *   2. --color-*    meaning (surface, text, accent...). Components use only
+ *                   this layer, so a palette change never touches components.
+ *
+ * Look: soft rose pinks on warm cream, deep rose-brown ink instead of black.
+ * The pinks lean cool (rose, not salmon or coral) so the page stays soft
+ * without drifting toward orange.
+ *
+ * Fonts: "Anthropic Serif" is used when installed; no font files are bundled,
+ * so most browsers fall through to the next serif in the stack.
+ */
+
+:root {
+  /* ---------- Palette ---------- */
+  --palette-cream-50: #fffcf8;
+  --palette-cream-100: #fbf5ec;
+  --palette-cream-200: #f2e9dc;
+  --palette-cream-300: #e4d6c5;
+
+  --palette-pink-50: #fef3f5;
+  --palette-pink-100: #fbe4e9;
+  --palette-pink-200: #f6cad4;
+  --palette-pink-300: #efa9ba;
+  --palette-pink-400: #e58aa2;
+  --palette-pink-500: #cf5f82;
+  --palette-pink-600: #a8416a;
+  --palette-pink-700: #85304f;
+
+  --palette-ink-900: #3a2a31;
+  --palette-ink-600: #6f5b64;
+  --palette-ink-400: #8c7880;
+
+  --palette-green-600: #2f6b4d;
+  --palette-red-600: #a82f25;
+
+  /* ---------- Semantic colors ---------- */
+  --color-bg: var(--palette-cream-100);
+  --color-surface: var(--palette-cream-50);
+  --color-surface-sunken: var(--palette-cream-200);
+  --color-surface-tint: var(--palette-pink-50);
+
+  --color-border: var(--palette-cream-300);
+  --color-border-strong: var(--palette-ink-400);
+
+  --color-text: var(--palette-ink-900);
+  --color-text-muted: var(--palette-ink-600);
+
+  --color-accent: var(--palette-pink-500);
+  --color-accent-strong: var(--palette-pink-600);
+  --color-accent-pressed: var(--palette-pink-700);
+  --color-accent-soft: var(--palette-pink-100);
+  --color-accent-soft-hover: var(--palette-pink-200);
+  --color-on-accent: var(--palette-cream-50);
+
+  --color-focus: var(--palette-pink-600);
+
+  --color-success: var(--palette-green-600);
+  --color-success-soft: color-mix(in srgb, var(--palette-green-600) 14%, var(--palette-cream-100));
+  --color-danger: var(--palette-red-600);
+  --color-danger-soft: color-mix(in srgb, var(--palette-red-600) 14%, var(--palette-cream-100));
+
+  --color-overlay: color-mix(in srgb, var(--palette-ink-900) 45%, transparent);
+
+  /* ---------- Typography ---------- */
+  --font-serif: "Anthropic Serif", "Iowan Old Style", "Palatino Linotype", Palatino,
+    "Book Antiqua", Georgia, "Times New Roman", serif;
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.75rem;
+  --text-2xl: clamp(2rem, 1.6rem + 1.6vw, 2.5rem);
+  --text-3xl: clamp(2.5rem, 2rem + 2.4vw, 3.5rem);
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.01em;
+
+  --measure: 65ch;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* ---------- Radius ---------- */
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
+  --radius-full: 9999px;
+
+  /* ---------- Shadows (restrained, warm-tinted) ---------- */
+  --shadow-tint: var(--palette-ink-900);
+  --shadow-xs: 0 1px 2px color-mix(in srgb, var(--shadow-tint) 8%, transparent);
+  --shadow-sm: 0 1px 2px color-mix(in srgb, var(--shadow-tint) 6%, transparent),
+    0 2px 8px color-mix(in srgb, var(--shadow-tint) 6%, transparent);
+  --shadow-md: 0 2px 4px color-mix(in srgb, var(--shadow-tint) 5%, transparent),
+    0 8px 24px color-mix(in srgb, var(--shadow-tint) 8%, transparent);
+  --shadow-lg: 0 4px 8px color-mix(in srgb, var(--shadow-tint) 6%, transparent),
+    0 16px 40px color-mix(in srgb, var(--shadow-tint) 12%, transparent);
+
+  /* ---------- Focus ---------- */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* ---------- Motion ---------- */
+  --duration-fast: 120ms;
+  --duration-base: 220ms;
+  --duration-slow: 400ms;
+  --duration-slower: 700ms;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* Anything that uses the duration tokens stops animating for people who ask. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-slow: 0.01ms;
+    --duration-slower: 0.01ms;
+  }
+}
+
+/* ---------- Dark theme ----------
+ * Same meanings, different values. js/features/settings.js sets
+ * data-theme="light" or "dark" on <html> (resolving "system" itself), and
+ * index.html does the same before first paint so there is no flash.
+ * Warm plum-brown instead of black, with the same pinks.
+ */
+:root {
+  --palette-night-950: #1b1417;
+  --palette-night-900: #241b20;
+  --palette-night-800: #2e2329;
+  --palette-night-700: #33252c;
+  --palette-night-600: #443339;
+  --palette-night-500: #4a2e38;
+  --palette-night-450: #5c3a47;
+  --palette-night-400: #8f7a83;
+  --palette-night-200: #c4b0b8;
+  --palette-night-50: #f6ece4;
+  --palette-night-green: #86cfa3;
+  --palette-night-red: #f3a198;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: var(--palette-night-900);
+  --color-surface: var(--palette-night-800);
+  --color-surface-sunken: var(--palette-night-950);
+  --color-surface-tint: var(--palette-night-700);
+
+  --color-border: var(--palette-night-600);
+  --color-border-strong: var(--palette-night-400);
+
+  --color-text: var(--palette-night-50);
+  --color-text-muted: var(--palette-night-200);
+
+  --color-accent: var(--palette-pink-400);
+  --color-accent-strong: var(--palette-pink-300);
+  --color-accent-pressed: var(--palette-pink-200);
+  --color-accent-soft: var(--palette-night-500);
+  --color-accent-soft-hover: var(--palette-night-450);
+  --color-on-accent: var(--palette-night-950);
+
+  --color-focus: var(--palette-pink-300);
+
+  --color-success: var(--palette-night-green);
+  --color-success-soft: color-mix(in srgb, var(--palette-night-green) 18%, var(--palette-night-900));
+  --color-danger: var(--palette-night-red);
+  --color-danger-soft: color-mix(in srgb, var(--palette-night-red) 18%, var(--palette-night-900));
+
+  --color-overlay: color-mix(in srgb, var(--palette-night-950) 70%, transparent);
+  --shadow-tint: var(--palette-night-950);
+}

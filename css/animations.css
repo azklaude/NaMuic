@@ -1,0 +1,378 @@
+/*
+ * PETAL — animations
+ * Motion uses the duration and easing tokens. Reduced motion is handled in
+ * tokens.css / base.css, plus explicit static fallbacks below where an
+ * animation carries meaning.
+ */
+
+/* ---------- Entrance (welcome screen) ---------- */
+
+.entrance {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: none;
+  place-items: center;
+  background-color: var(--color-bg);
+}
+
+html.is-entering .entrance {
+  display: grid;
+  /* Safety net: if the script never runs, the welcome screen still goes away. */
+  animation: entrance-failsafe 0.01s linear 4s forwards;
+}
+
+.entrance.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--duration-slow) var(--ease-standard),
+    visibility 0s linear var(--duration-slow);
+}
+
+.entrance__inner {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  text-align: center;
+}
+
+.entrance__mark {
+  display: block;
+  inline-size: clamp(6rem, 22vw, 9rem);
+  aspect-ratio: 1;
+  color: var(--color-accent);
+}
+
+.entrance__word {
+  margin-block-start: var(--space-2);
+  font-family: var(--font-serif);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.08em;
+  line-height: 1;
+  animation: entrance-rise var(--duration-slower) var(--ease-out) 650ms both;
+}
+
+.entrance__tag {
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+  animation: entrance-rise var(--duration-slower) var(--ease-out) 850ms both;
+}
+
+.entrance__mark .petal-mark__petal {
+  transform-box: view-box;
+  transform-origin: 50px 50px;
+  animation: entrance-petal var(--duration-slower) var(--ease-out) both;
+}
+
+.entrance__mark g:nth-child(1) .petal-mark__petal { animation-delay: 80ms; }
+.entrance__mark g:nth-child(2) .petal-mark__petal { animation-delay: 170ms; }
+.entrance__mark g:nth-child(3) .petal-mark__petal { animation-delay: 260ms; }
+.entrance__mark g:nth-child(4) .petal-mark__petal { animation-delay: 350ms; }
+.entrance__mark g:nth-child(5) .petal-mark__petal { animation-delay: 440ms; }
+
+.entrance__mark .petal-mark__center {
+  animation: entrance-fade var(--duration-slow) var(--ease-standard) 600ms both;
+}
+
+@keyframes entrance-petal {
+  from {
+    opacity: 0;
+    scale: 0.15;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes entrance-rise {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes entrance-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes entrance-failsafe {
+  to {
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+/* Reduced motion: the welcome screen is shown still, then simply goes away. */
+@media (prefers-reduced-motion: reduce) {
+  .entrance__word,
+  .entrance__tag,
+  .entrance__mark .petal-mark__petal,
+  .entrance__mark .petal-mark__center {
+    animation: none;
+  }
+
+  .entrance.is-leaving {
+    transition: none;
+  }
+}
+
+/* ======================================================================
+ * Polish
+ * Motion that moves things only changes opacity, translate, scale or
+ * rotate. Nothing animates width, height, margin or position, so nothing
+ * ever pushes other content around (no layout shift). Reduced motion is
+ * handled for all of it by base.css and the duration tokens.
+ * ====================================================================== */
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+/* ---------- Screens ---------- */
+
+.view__content {
+  animation: view-enter var(--duration-base) var(--ease-out) both;
+}
+
+@keyframes view-enter {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+
+/* ---------- Artwork ---------- */
+
+.artwork img {
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+.artwork img[data-loaded] {
+  opacity: 1;
+}
+
+.artwork--fallback .petal-mark {
+  animation: fade-in var(--duration-base) var(--ease-standard) both;
+}
+
+/* The big artwork settles back a little while the music is not playing. */
+.np__art .artwork {
+  transition:
+    scale var(--duration-slow) var(--ease-out),
+    box-shadow var(--duration-slow) var(--ease-out);
+}
+
+html[data-player-status="paused"] .np__art .artwork,
+html[data-player-status="ended"] .np__art .artwork,
+html[data-player-status="ready"] .np__art .artwork {
+  scale: 0.94;
+  box-shadow: var(--shadow-xs);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn .icon {
+  transition: scale var(--duration-fast) var(--ease-standard);
+}
+
+.btn:active:not(:disabled) .icon {
+  scale: 0.88;
+}
+
+/* play and pause swap with a quick pop */
+.btn[data-action="play-pause"] .icon {
+  animation: icon-pop var(--duration-base) var(--ease-out) both;
+}
+
+@keyframes icon-pop {
+  from {
+    opacity: 0.4;
+    scale: 0.7;
+  }
+}
+
+/* a heart that has just been filled */
+.btn.is-popping .icon {
+  animation: heart-pop var(--duration-slow) var(--ease-out);
+}
+
+@keyframes heart-pop {
+  35% {
+    scale: 1.35;
+  }
+}
+
+.track-row__main {
+  transition: scale var(--duration-fast) var(--ease-standard);
+}
+
+.track-row__main:active:not(:disabled) {
+  scale: 0.99;
+}
+
+/* ---------- Toasts and sheets ---------- */
+
+.toast {
+  animation: toast-in var(--duration-base) var(--ease-out) both;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
+.np__queue:not([hidden]),
+.np__lyrics:not([hidden]) {
+  animation: sheet-in var(--duration-base) var(--ease-out) both;
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    translate: 1.5rem 0;
+  }
+}
+
+@media (min-width: 56rem) {
+  .np__queue:not([hidden]),
+  .np__lyrics:not([hidden]) {
+    animation-name: panel-in;
+  }
+}
+
+/* ---------- Dialogs: ease in where the browser supports it, appear normally where it does not ---------- */
+
+.modal {
+  opacity: 0;
+  scale: 0.97;
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    scale var(--duration-base) var(--ease-out),
+    overlay var(--duration-base) allow-discrete,
+    display var(--duration-base) allow-discrete;
+}
+
+.modal[open] {
+  opacity: 1;
+  scale: 1;
+}
+
+.modal::backdrop {
+  background-color: transparent;
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    overlay var(--duration-base) allow-discrete,
+    display var(--duration-base) allow-discrete;
+}
+
+.modal[open]::backdrop {
+  background-color: var(--color-overlay);
+}
+
+.now-playing {
+  opacity: 0;
+  translate: 0 2rem;
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    translate var(--duration-slow) var(--ease-out),
+    overlay var(--duration-base) allow-discrete,
+    display var(--duration-base) allow-discrete;
+}
+
+.now-playing[open] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@starting-style {
+  .modal[open] {
+    opacity: 0;
+    scale: 0.97;
+  }
+
+  .modal[open]::backdrop {
+    background-color: transparent;
+  }
+
+  .now-playing[open] {
+    opacity: 0;
+    translate: 0 2rem;
+  }
+}
+
+/* ---------- Mini-player and the glass bars ---------- */
+
+.nav,
+.mini-player {
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-surface) 55%, transparent);
+}
+
+.mini-player {
+  transition:
+    box-shadow var(--duration-slow) var(--ease-standard),
+    scale var(--duration-fast) var(--ease-standard);
+}
+
+html:not([data-player-status="idle"]) .mini-player {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--color-surface) 55%, transparent),
+    var(--shadow-md);
+}
+
+.mini__open {
+  transition: scale var(--duration-fast) var(--ease-standard);
+}
+
+.mini__open:active:not(:disabled) {
+  scale: 0.985;
+}
+
+/* the progress bar glides between the four updates a second instead of jumping */
+.mini__progress-fill {
+  transition: transform var(--duration-base) linear;
+}
+
+/* ---------- Welcome screen: a slightly softer settle and exit ---------- */
+
+.entrance__inner {
+  animation: entrance-settle var(--duration-slower) var(--ease-out) both;
+}
+
+@keyframes entrance-settle {
+  from {
+    scale: 0.96;
+  }
+}
+
+.entrance.is-leaving .entrance__inner {
+  scale: 1.04;
+  transition: scale var(--duration-slow) var(--ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrance__inner,
+  .view__content,
+  .toast {
+    animation: none;
+  }
+}

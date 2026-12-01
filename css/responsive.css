@@ -1,0 +1,137 @@
+/*
+ * PETAL — responsive adaptations
+ *
+ *   < 40rem   (phones)    bottom navigation          [layout.css]
+ *   >= 40rem  (tablets)   narrow side rail
+ *   >= 64rem  (desktops)  full sidebar
+ */
+
+/* ---------- Tablet: side rail ---------- */
+@media (min-width: 40rem) {
+  :root {
+    --toast-offset: calc(var(--mini-h) + var(--safe-bottom) + var(--space-8));
+  }
+
+  .nav {
+    inset-block: 0;
+    inset-inline: 0 auto;
+    inline-size: calc(var(--rail-w) + var(--safe-left));
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding: calc(var(--space-6) + var(--safe-top)) var(--space-2) var(--space-6) calc(var(--space-2) + var(--safe-left));
+    border-block-start: 0;
+    border-inline-end: 1px solid var(--glass-border);
+  }
+
+  .nav__brand {
+    display: flex;
+    justify-content: center;
+  }
+
+  .nav__wordmark {
+    display: none;
+  }
+
+  .nav__list {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+
+  .nav-item {
+    min-block-size: 3.75rem;
+    padding-block: var(--space-1);
+  }
+
+  .main {
+    margin-inline-start: calc(var(--rail-w) + var(--safe-left));
+    padding-block: var(--space-8) calc(var(--mini-h) + var(--safe-bottom) + var(--space-16));
+    padding-inline: var(--space-8);
+  }
+
+  .mini-player {
+    inset-inline: calc(var(--rail-w) + var(--safe-left) + var(--space-4)) max(var(--space-4), var(--safe-right));
+    inset-block-end: calc(var(--space-4) + var(--safe-bottom));
+  }
+}
+
+/* ---------- Desktop: full sidebar ---------- */
+@media (min-width: 64rem) {
+  :root {
+    --toast-offset: calc(var(--mini-h) + var(--safe-bottom) + var(--space-8));
+  }
+
+  .nav {
+    inline-size: calc(var(--sidebar-w) + var(--safe-left));
+    padding-inline: calc(var(--space-5) + var(--safe-left)) var(--space-5);
+  }
+
+  .nav__brand {
+    justify-content: flex-start;
+    padding-inline: var(--space-3);
+  }
+
+  .nav__wordmark {
+    display: inline;
+  }
+
+  .nav__list {
+    gap: var(--space-1);
+  }
+
+  .nav-item {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    min-block-size: 3rem;
+    padding-inline: var(--space-2) var(--space-4);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+  }
+
+  .nav-item__icon {
+    inline-size: 2rem;
+    background-color: transparent;
+  }
+
+  .nav-item[aria-current="page"] {
+    background-color: var(--color-accent-soft);
+  }
+
+  .nav-item[aria-current="page"] .nav-item__icon {
+    background-color: transparent;
+  }
+
+  .main {
+    margin-inline-start: calc(var(--sidebar-w) + var(--safe-left));
+    padding-inline: var(--space-12);
+  }
+
+  .mini-player {
+    inset-inline-start: calc(var(--sidebar-w) + var(--safe-left) + var(--space-6));
+    inset-inline-end: max(var(--space-6), var(--safe-right));
+    inset-block-end: calc(var(--space-6) + var(--safe-bottom));
+    max-inline-size: 60rem;
+    margin-inline: auto;
+  }
+}
+
+/* ---------- Short landscape screens (phones turned sideways) ---------- */
+@media (max-height: 30rem) and (min-width: 40rem) {
+  .nav {
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+  }
+
+  .nav__brand {
+    display: none;
+  }
+
+  .nav-item {
+    min-block-size: 2.75rem;
+  }
+
+  .nav-item__label {
+    display: none;
+  }
+}
